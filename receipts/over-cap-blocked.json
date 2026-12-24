@@ -1,0 +1,518 @@
+{
+  "receiptVersion": 1,
+  "scenario": "over-cap",
+  "title": "Over-cap policy violation – jakarta",
+  "orderId": null,
+  "sla": "BLOCKED-BY-POLICY",
+  "purchase": {
+    "method": "GET",
+    "url": "http://127.0.0.1:4021/api/quote?city=jakarta",
+    "city": "jakarta",
+    "reason": "agent attempts purchase above owner per-tx cap",
+    "amountStroops": "2000000",
+    "amountUsdc": "0.2",
+    "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+  },
+  "authorization": {
+    "agentAccount": "CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O",
+    "ownerPubkeyHex": "6abd3f1930dc184b60952ba8fb7323fb382170785c560a1bb0ee01e9eee8cf06",
+    "agentPubkeyHex": "c11167f151ef57c475ebba16be89d454ea7eb9b1b6ec7a76f41dff5b26b60e74",
+    "agentPublicKey": "GDARCZ7RKHXVPRDV5O5BNPUJ2RKOU7VZWG3OY6TW6QO76WZGWYHHJFRG",
+    "role": "Agent",
+    "policy": {
+      "perTxCapStroops": "1000000",
+      "windowCapStroops": "5000000",
+      "windowSecs": 3600,
+      "agentExpiry": 1893456000,
+      "escrow": "CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ",
+      "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "paused": false
+    }
+  },
+  "seller": "http://127.0.0.1:4021",
+  "escrow": "CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ",
+  "hashes": {
+    "requestHash": "f9a662341df92dd1e3db9341610f2267b15248942f10b9d116aea27378a483d7",
+    "commitHash": "0e1a5109545d784198ee03cad434b791f89e2f185ab54438acd8bd1eec1ef588",
+    "httpBodyHash": null,
+    "deliveredHash": null,
+    "deliveredBodyMatchesCommit": false
+  },
+  "transactions": {
+    "lock": null,
+    "beginRelease": null,
+    "release": null,
+    "refund": null,
+    "policyCheck": null
+  },
+  "rejection": {
+    "contractError": "AgentAccount #6 PerTxCapExceeded",
+    "detail": "{\"error\":\"payment rejected\",\"detail\":\"HostError: Error(Auth, InvalidAction)\"}",
+    "enforcedBy": "AgentAccount.__check_auth (evaluated by Stellar testnet RPC against live ledger state)",
+    "diagnostics": [
+      {
+        "topics": [
+          "fn_call",
+          {
+            "type": "Buffer",
+            "data": [
+              232,
+              229,
+              201,
+              40,
+              35,
+              180,
+              6,
+              113,
+              59,
+              162,
+              212,
+              224,
+              87,
+              210,
+              233,
+              207,
+              49,
+              20,
+              191,
+              157,
+              169,
+              165,
+              215,
+              167,
+              105,
+              74,
+              34,
+              187,
+              16,
+              193,
+              219,
+              122
+            ]
+          },
+          "pay"
+        ],
+        "data": [
+          "CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O",
+          "GDY4CA2ZZAMIQDQFHBL3DH4R7ZBCLXGS32M3XMXXHP3N6DDXE4VMGO2U",
+          "2000000",
+          {
+            "type": "Buffer",
+            "data": [
+              249,
+              166,
+              98,
+              52,
+              29,
+              249,
+              45,
+              209,
+              227,
+              219,
+              147,
+              65,
+              97,
+              15,
+              34,
+              103,
+              177,
+              82,
+              72,
+              148,
+              47,
+              16,
+              185,
+              209,
+              22,
+              174,
+              162,
+              115,
+              120,
+              164,
+              131,
+              215
+            ]
+          },
+          {
+            "type": "Buffer",
+            "data": [
+              14,
+              26,
+              81,
+              9,
+              84,
+              93,
+              120,
+              65,
+              152,
+              238,
+              3,
+              202,
+              212,
+              52,
+              183,
+              145,
+              248,
+              158,
+              47,
+              24,
+              90,
+              181,
+              68,
+              56,
+              172,
+              216,
+              189,
+              30,
+              236,
+              30,
+              245,
+              136
+            ]
+          },
+          "60"
+        ]
+      },
+      {
+        "topics": [
+          "fn_call",
+          {
+            "type": "Buffer",
+            "data": [
+              49,
+              202,
+              168,
+              30,
+              112,
+              96,
+              19,
+              44,
+              181,
+              150,
+              234,
+              60,
+              165,
+              199,
+              81,
+              60,
+              202,
+              13,
+              185,
+              240,
+              14,
+              157,
+              254,
+              149,
+              12,
+              112,
+              207,
+              153,
+              247,
+              184,
+              86,
+              200
+            ]
+          },
+          "__check_auth"
+        ],
+        "data": [
+          {
+            "type": "Buffer",
+            "data": [
+              93,
+              33,
+              22,
+              253,
+              229,
+              83,
+              24,
+              29,
+              88,
+              141,
+              191,
+              43,
+              250,
+              169,
+              228,
+              107,
+              55,
+              59,
+              164,
+              84,
+              148,
+              41,
+              224,
+              55,
+              106,
+              197,
+              171,
+              49,
+              19,
+              63,
+              156,
+              155
+            ]
+          },
+          {
+            "role": [
+              "Agent"
+            ],
+            "signature": {
+              "type": "Buffer",
+              "data": [
+                114,
+                165,
+                116,
+                36,
+                84,
+                178,
+                46,
+                6,
+                14,
+                30,
+                180,
+                243,
+                132,
+                228,
+                77,
+                114,
+                223,
+                63,
+                104,
+                239,
+                185,
+                215,
+                169,
+                106,
+                139,
+                175,
+                14,
+                59,
+                146,
+                169,
+                66,
+                110,
+                172,
+                213,
+                40,
+                231,
+                129,
+                93,
+                128,
+                11,
+                249,
+                186,
+                187,
+                230,
+                64,
+                249,
+                3,
+                228,
+                9,
+                6,
+                177,
+                119,
+                149,
+                3,
+                137,
+                215,
+                105,
+                207,
+                158,
+                234,
+                44,
+                204,
+                28,
+                1
+              ]
+            }
+          },
+          [
+            [
+              "Contract",
+              {
+                "args": [
+                  "CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O",
+                  "GDY4CA2ZZAMIQDQFHBL3DH4R7ZBCLXGS32M3XMXXHP3N6DDXE4VMGO2U",
+                  "2000000",
+                  {
+                    "type": "Buffer",
+                    "data": [
+                      249,
+                      166,
+                      98,
+                      52,
+                      29,
+                      249,
+                      45,
+                      209,
+                      227,
+                      219,
+                      147,
+                      65,
+                      97,
+                      15,
+                      34,
+                      103,
+                      177,
+                      82,
+                      72,
+                      148,
+                      47,
+                      16,
+                      185,
+                      209,
+                      22,
+                      174,
+                      162,
+                      115,
+                      120,
+                      164,
+                      131,
+                      215
+                    ]
+                  },
+                  {
+                    "type": "Buffer",
+                    "data": [
+                      14,
+                      26,
+                      81,
+                      9,
+                      84,
+                      93,
+                      120,
+                      65,
+                      152,
+                      238,
+                      3,
+                      202,
+                      212,
+                      52,
+                      183,
+                      145,
+                      248,
+                      158,
+                      47,
+                      24,
+                      90,
+                      181,
+                      68,
+                      56,
+                      172,
+                      216,
+                      189,
+                      30,
+                      236,
+                      30,
+                      245,
+                      136
+                    ]
+                  },
+                  "60"
+                ],
+                "contract": "CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ",
+                "fn_name": "pay"
+              }
+            ],
+            [
+              "Contract",
+              {
+                "args": [
+                  "CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O",
+                  "CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ",
+                  "2000000"
+                ],
+                "contract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+                "fn_name": "transfer"
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "topics": [
+          "error",
+          {
+            "type": "contract",
+            "code": 6
+          }
+        ],
+        "data": "escalating Ok(ScErrorType::Contract) frame-exit to Err"
+      },
+      {
+        "topics": [
+          "error",
+          {
+            "type": "system",
+            "code": 6,
+            "value": "scecInvalidAction"
+          }
+        ],
+        "data": [
+          "failed account authentication with error",
+          "CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O",
+          {
+            "type": "contract",
+            "code": 6
+          }
+        ]
+      },
+      {
+        "topics": [
+          "error",
+          {
+            "type": "system",
+            "code": 6,
+            "value": "scecInvalidAction"
+          }
+        ],
+        "data": "escalating error to VM trap from failed host function call: require_auth"
+      },
+      {
+        "topics": [
+          "log"
+        ],
+        "data": [
+          "VM call trapped with HostError",
+          "pay",
+          {
+            "type": "system",
+            "code": 6,
+            "value": "scecInvalidAction"
+          }
+        ]
+      }
+    ]
+  },
+  "balances": {
+    "agentAccountBefore": "9700000",
+    "agentAccountAfter": "9700000",
+    "unchanged": true
+  },
+  "releasePath": null,
+  "order": {
+    "status": "blocked",
+    "payout": "0",
+    "slaDeadline": "0",
+    "createdAt": "0"
+  },
+  "contracts": {
+    "agentAccount": {
+      "id": "CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O",
+      "url": "https://stellar.expert/explorer/testnet/contract/CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O"
+    },
+    "deliveryEscrow": {
+      "id": "CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ",
+      "url": "https://stellar.expert/explorer/testnet/contract/CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ"
+    }
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T16:45:06.156Z"
+  },
+  "signature": {
+    "algorithm": "ed25519",
+    "signer": "GDARCZ7RKHXVPRDV5O5BNPUJ2RKOU7VZWG3OY6TW6QO76WZGWYHHJFRG",
+    "value": "5861cb9e44626d68347a567846fcdf7971771d469babfa5b0e087965d1e7cb341dd514224920e1d67a43e2f02a6c83c09c8c8d1dc4032ac1ff2a474bf5fb7406"
+  }
+}

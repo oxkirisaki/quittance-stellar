@@ -1,0 +1,22 @@
+{
+  "name": "quittance-stellar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Quittance: capped delegated agent spending key, x402 delivery escrow, and verifiable human-readable receipts on Stellar testnet.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo": "./scripts/demo.sh",
+    "seller": "node server/seller.mjs",
+    "setup": "node scripts/setup-testnet.mjs",
+    "verify": "node scripts/verify-receipt.mjs --all",
+    "test": "cargo test"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^14.6.1",
+    "express": "^5.2.1"
+  }
+}

@@ -1,0 +1,11 @@
+QUITTANCE #5                 SLA: FAIL-REFUNDED
+Bought : GET http://127.0.0.1:4021/api/quote-bad?city=singapore
+Why    : agent buys brief but seller returns corrupted data
+Paid   : 0.01 USDC (locked in escrow, released on verified delivery)
+Payer  : CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O (smart account) via delegated agent key GDARCZ7RKHXVPRDV5O5BNPUJ2RKOU7VZWG3OY6TW6QO76WZGWYHHJFRG
+Lock   : https://stellar.expert/explorer/testnet/tx/1750b3d1c0b71a21c22c77e0e4ac76ed7c891156f15472243ec183827966532b
+Refund : https://stellar.expert/explorer/testnet/tx/486efb6640b2b13fdb1271eed12a6986d9637dcc5f369da2dfb430170ada0297
+Commit : 05e58105...   Delivered: n/a...   Match: no
+
+Created: 2026-12-24T16:46:21.162Z
+Signed : ed25519 by GDARCZ7RKHXVPRDV5O5BNPUJ2RKOU7VZWG3OY6TW6QO76WZGWYHHJFRG

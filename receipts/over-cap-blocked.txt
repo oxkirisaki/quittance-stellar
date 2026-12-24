@@ -1,0 +1,9 @@
+QUITTANCE #N/A                 SLA: BLOCKED-BY-POLICY
+Bought : GET http://127.0.0.1:4021/api/quote?city=jakarta
+Why    : agent attempts purchase above owner per-tx cap
+Paid   : 0.2 USDC (locked in escrow, released on verified delivery)
+Payer  : CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O (smart account) via delegated agent key GDARCZ7RKHXVPRDV5O5BNPUJ2RKOU7VZWG3OY6TW6QO76WZGWYHHJFRG
+Commit : 0e1a5109...   Delivered: n/a...   Match: no
+
+Created: 2026-12-24T16:45:06.156Z
+Signed : ed25519 by GDARCZ7RKHXVPRDV5O5BNPUJ2RKOU7VZWG3OY6TW6QO76WZGWYHHJFRG

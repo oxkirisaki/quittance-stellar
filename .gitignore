@@ -1,0 +1,11 @@
+target/
+node_modules/
+.env
+.env.*
+*.key
+keys/
+.keys/
+deployments/runtime.json
+/tmp/
+research/
+*.log

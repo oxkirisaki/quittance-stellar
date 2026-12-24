@@ -1,0 +1,57 @@
+{
+  "network": "stellar:testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "facilitatorUrl": "https://x402.org/facilitator",
+  "deployedAt": "2026-12-24T15:56:00Z",
+  "asset": {
+    "code": "USDC",
+    "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "sac": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "decimals": 7
+  },
+  "releasePath": "x402_facilitated",
+  "contracts": {
+    "deliveryEscrow": {
+      "contractId": "CC5UD6AU6JBORNWZPSXGLTQSQPKMPAPKTW2VJYSRGJAHVVNF25634IFK",
+      "wasmHash": "463362277573fb0b64c2cb97520512bb8c11a7e5a16401c6e00090e516c6591e",
+      "wasmUploadTx": "ec013f73d908c538a861c195b6334626174e0f633b251c7a37e9e7d6fd702d9f",
+      "deployTx": "847f582fbfd2bef6eaa58b493a7942ed9b677820c454a3aadc3cca0bb5d9b3ec",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CC5UD6AU6JBORNWZPSXGLTQSQPKMPAPKTW2VJYSRGJAHVVNF25634IFK"
+    },
+    "agentAccount": {
+      "contractId": "CDSCPBWD3KI75ESP3VPDRHLLF3RWK22M66T2GYFL6GR3TOFRPPAHYAHB",
+      "wasmHash": "76205f869febb7d841500ae1b372068f79e4b8ef286016c21744f75d983b145b",
+      "wasmUploadTx": "873f16be63a2b3113a57e16aecbd946a6e9fa23b4b376cfe6a450bf6157c4b4b",
+      "deployTx": "4cae1b43cbba0afcce89d7208be58cfb3a35a738b71f69bb6f82cafdf35cd20a",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CDSCPBWD3KI75ESP3VPDRHLLF3RWK22M66T2GYFL6GR3TOFRPPAHYAHB"
+    }
+  },
+  "accounts": {
+    "deployer": "GCSOA623Y7Z25MCPQ7WGDA265JW3AAE47BJPONZS73O37FOSU7COLQIQ",
+    "seller": "GBIMTOJXJ3BZNOZMQDR3KONP5SU3DYGQFXI7DVKJOJGV6LT4UNKQQEO3",
+    "owner": "GDTEPCCIAR5YB2KGIX3HAVISJEMBXYSCNJYCQIHBULVUUDKNBP4MADCF",
+    "agent": "GB4LVE7ECDMNHBZUT3ZMEEOEEIS5GZNIKHQX2DKNIG4QER6632YKAJON",
+    "ownerPubkeyHex": "e6478848047b80e94645f670551249181be2426a702820e1a2eb4a0d4d0bf8c0",
+    "agentPubkeyHex": "78ba93e410d8d387349ef2c211c42225d365a851e17d0d4d41b90247dedeb0a0"
+  },
+  "initialPolicy": {
+    "perTxCapStroops": "1000000",
+    "windowCapStroops": "5000000",
+    "windowSecs": 3600,
+    "agentExpiry": 1893456000,
+    "paused": false
+  },
+  "wp0Spike": {
+    "decision": "x402_facilitated",
+    "facilitatorAcceptedContractPayer": true,
+    "registerSellerTx": "7d1c265a67f27546f5935f41b09ed02a4f8cce91686498812e75382e0cb6ab46",
+    "usdcPathPaymentTx": "c09692dd04df141e7146990cd305dd34d09fdfd09b138f2703aca7cf3eade2d8",
+    "fundAgentAccountTx": "cc6a2d4c18a18b1247d9ff9e8ee12565c8422c544a15bb71603ebdfff1ca9f18",
+    "lockOrder1Tx": "00ddf5cc57a05cb5315c04b45352e261e211cf32edf0076249aa25e8cee6a8c1",
+    "beginReleaseOrder1Tx": "f82bb855bacd8b7fe6fb543b9f9396d9650114a81de58d2460531ce8048dda46",
+    "x402SettleOrder1Tx": "2455faebd3c4011cc804d4e862faf380751c5211d43d1569a04bc46c1b880ae9",
+    "minResourceFeeStroops": 19601
+  }
+}
