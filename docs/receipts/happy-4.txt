@@ -1,0 +1,11 @@
+QUITTANCE #4                 SLA: PASS
+Bought : GET http://127.0.0.1:4021/api/quote?city=jakarta
+Why    : user asked for market risk brief for jakarta
+Paid   : 0.01 USDC (locked in escrow, released on verified delivery)
+Payer  : CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O (smart account) via delegated agent key GDARCZ7RKHXVPRDV5O5BNPUJ2RKOU7VZWG3OY6TW6QO76WZGWYHHJFRG
+Lock   : https://stellar.expert/explorer/testnet/tx/352d9179065b56c1b1379222dceb877f7f482397ea3da65485bbaeb0f66f4b10
+Release: https://stellar.expert/explorer/testnet/tx/1c8baff821815995c5ffbca27d808c7d2652ce31a1f504a2795c3f8152a5355a  (x402 exact, paid by escrow contract)
+Commit : 0e1a5109...   Delivered: 0e1a5109...   Match: yes
+
+Created: 2026-12-24T16:45:05.353Z
+Signed : ed25519 by GDARCZ7RKHXVPRDV5O5BNPUJ2RKOU7VZWG3OY6TW6QO76WZGWYHHJFRG

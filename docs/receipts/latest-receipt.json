@@ -1,0 +1,82 @@
+{
+  "receiptVersion": 1,
+  "scenario": "happy",
+  "title": "Happy path purchase – jakarta",
+  "orderId": "4",
+  "sla": "PASS",
+  "purchase": {
+    "method": "GET",
+    "url": "http://127.0.0.1:4021/api/quote?city=jakarta",
+    "city": "jakarta",
+    "reason": "user asked for market risk brief for jakarta",
+    "amountStroops": "100000",
+    "amountUsdc": "0.01",
+    "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+  },
+  "authorization": {
+    "agentAccount": "CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O",
+    "ownerPubkeyHex": "6abd3f1930dc184b60952ba8fb7323fb382170785c560a1bb0ee01e9eee8cf06",
+    "agentPubkeyHex": "c11167f151ef57c475ebba16be89d454ea7eb9b1b6ec7a76f41dff5b26b60e74",
+    "agentPublicKey": "GDARCZ7RKHXVPRDV5O5BNPUJ2RKOU7VZWG3OY6TW6QO76WZGWYHHJFRG",
+    "role": "Agent",
+    "policy": {
+      "perTxCapStroops": "1000000",
+      "windowCapStroops": "5000000",
+      "windowSecs": 3600,
+      "agentExpiry": 1893456000,
+      "escrow": "CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ",
+      "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "paused": false
+    }
+  },
+  "seller": "http://127.0.0.1:4021",
+  "escrow": "CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ",
+  "hashes": {
+    "requestHash": "f9a662341df92dd1e3db9341610f2267b15248942f10b9d116aea27378a483d7",
+    "commitHash": "0e1a5109545d784198ee03cad434b791f89e2f185ab54438acd8bd1eec1ef588",
+    "httpBodyHash": "0e1a5109545d784198ee03cad434b791f89e2f185ab54438acd8bd1eec1ef588",
+    "deliveredHash": "0e1a5109545d784198ee03cad434b791f89e2f185ab54438acd8bd1eec1ef588",
+    "deliveredBodyMatchesCommit": true
+  },
+  "transactions": {
+    "lock": {
+      "hash": "352d9179065b56c1b1379222dceb877f7f482397ea3da65485bbaeb0f66f4b10",
+      "url": "https://stellar.expert/explorer/testnet/tx/352d9179065b56c1b1379222dceb877f7f482397ea3da65485bbaeb0f66f4b10"
+    },
+    "beginRelease": {
+      "hash": "f9c5063176b14ffaf61ddf668a790ef501a7539a1e77237f0fe50e184a7b8a24",
+      "url": "https://stellar.expert/explorer/testnet/tx/f9c5063176b14ffaf61ddf668a790ef501a7539a1e77237f0fe50e184a7b8a24"
+    },
+    "release": {
+      "hash": "1c8baff821815995c5ffbca27d808c7d2652ce31a1f504a2795c3f8152a5355a",
+      "url": "https://stellar.expert/explorer/testnet/tx/1c8baff821815995c5ffbca27d808c7d2652ce31a1f504a2795c3f8152a5355a"
+    },
+    "refund": null,
+    "policyCheck": null
+  },
+  "releasePath": "x402_facilitated",
+  "order": {
+    "status": "Delivered",
+    "payout": "X402Facilitated",
+    "slaDeadline": "1798130754",
+    "createdAt": "1798130694"
+  },
+  "contracts": {
+    "agentAccount": {
+      "id": "CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O",
+      "url": "https://stellar.expert/explorer/testnet/contract/CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O"
+    },
+    "deliveryEscrow": {
+      "id": "CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ",
+      "url": "https://stellar.expert/explorer/testnet/contract/CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ"
+    }
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T16:45:05.353Z"
+  },
+  "signature": {
+    "algorithm": "ed25519",
+    "signer": "GDARCZ7RKHXVPRDV5O5BNPUJ2RKOU7VZWG3OY6TW6QO76WZGWYHHJFRG",
+    "value": "7e0c2a478d2d5f22232f119308ec85b73e41f5dd42f96614a228f94db9a6a16a096f4b3edd7c8f4c7c895b36f99d9ffec77f30ce981e33a674822e8d17a32405"
+  }
+}

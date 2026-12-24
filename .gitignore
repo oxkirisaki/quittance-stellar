@@ -9,3 +9,4 @@ deployments/runtime.json
 /tmp/
 research/
 *.log
+.scratch-browser/

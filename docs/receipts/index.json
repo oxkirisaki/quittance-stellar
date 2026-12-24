@@ -1,0 +1,20 @@
+[
+  {
+    "scenario": "happy",
+    "file": "happy-4.json",
+    "sla": "PASS",
+    "orderId": "4"
+  },
+  {
+    "scenario": "over-cap",
+    "file": "over-cap-blocked.json",
+    "sla": "BLOCKED-BY-POLICY",
+    "orderId": "blocked"
+  },
+  {
+    "scenario": "sla-fail",
+    "file": "sla-fail-5.json",
+    "sla": "FAIL-REFUNDED",
+    "orderId": "5"
+  }
+]

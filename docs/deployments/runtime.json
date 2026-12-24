@@ -1,0 +1,52 @@
+{
+  "network": "stellar:testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "facilitatorUrl": "https://x402.org/facilitator",
+  "deployedAt": "2026-12-24T16:42:39.889Z",
+  "asset": {
+    "code": "USDC",
+    "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "sac": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "decimals": 7
+  },
+  "releasePath": "x402_facilitated",
+  "contracts": {
+    "deliveryEscrow": {
+      "contractId": "CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ",
+      "wasmHash": "463362277573fb0b64c2cb97520512bb8c11a7e5a16401c6e00090e516c6591e",
+      "wasmUploadTx": "584187b7a30528168043640ab20ade00d95bad2fd6acf8267b78f771b7d8342e",
+      "deployTx": "f8486cc0eab369ba054c5a9113dfd114be96b510307ab00ffb754fa08579a28b",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ"
+    },
+    "agentAccount": {
+      "contractId": "CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O",
+      "wasmHash": "76205f869febb7d841500ae1b372068f79e4b8ef286016c21744f75d983b145b",
+      "wasmUploadTx": "ca20a5a368fea7006ea90b11838a481224b412c53f7620c7b28314b53a5da4d4",
+      "deployTx": "3f2af728672444aa6248cdb7d88faad523566d447fca805bcf540e9a97cd91de",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O"
+    }
+  },
+  "accounts": {
+    "deployer": "GBB3J6NBNMXKKCNYIZ5AM74RETLJFOWQQPY4PMRIQK4YGBZYJ27ZTCTG",
+    "seller": "GDY4CA2ZZAMIQDQFHBL3DH4R7ZBCLXGS32M3XMXXHP3N6DDXE4VMGO2U",
+    "owner": "GBVL2PYZGDOBQS3ASUV2R63TEP5TQILQPBOFMCQ3WDXAD2PO5DHQMWCP",
+    "agent": "GDARCZ7RKHXVPRDV5O5BNPUJ2RKOU7VZWG3OY6TW6QO76WZGWYHHJFRG",
+    "ownerPubkeyHex": "6abd3f1930dc184b60952ba8fb7323fb382170785c560a1bb0ee01e9eee8cf06",
+    "agentPubkeyHex": "c11167f151ef57c475ebba16be89d454ea7eb9b1b6ec7a76f41dff5b26b60e74"
+  },
+  "initialPolicy": {
+    "perTxCapStroops": "1000000",
+    "windowCapStroops": "5000000",
+    "windowSecs": 3600,
+    "agentExpiry": 1893456000,
+    "paused": false
+  },
+  "deploymentMode": "fresh runtime deployment by scripts/setup-testnet.mjs",
+  "setupTxs": {
+    "usdcPathPaymentTx": "4f74525f4f8bf44af79ff9198ba970a67f5f750f617fd9543ac8c24ac689446d",
+    "registerSellerTx": "c916b227758b74fa16e9eebbab12f8bb1f2fc51ed2323492daa8f1bc4ce6c54d",
+    "fundAgentAccountTx": "bb31863185d822ab467723ac81ee08a7d5a44bf704d7250bf5e247a025fe927f"
+  }
+}

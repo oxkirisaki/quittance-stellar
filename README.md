@@ -2,6 +2,10 @@
 
 **A capped, revocable spending key for AI agents, a delivery escrow for every x402 API payment, and a human-readable receipt anyone can verify on Stellar testnet.**
 
+**Live receipt viewer:** https://oxkirisaki.github.io/quittance-stellar/ — inspect all three demo receipts and verify them live against Stellar Testnet RPC from your browser.
+
+![Quittance Receipt Viewer](docs/screenshot-viewer.png)
+
 Quittance is an entry for **Stellar Hacks: Full Orbit** (DoraHacks). It runs entirely on **Stellar Testnet** with real transactions. Nothing in the demo path is mocked.
 
 ## Why Quittance
@@ -75,7 +79,7 @@ The one-command demo creates its **own fresh deployment** (fresh keys in `.keys/
 Requires Node.js 22+ and internet access to Stellar Testnet and `https://x402.org/facilitator`. Rust and the Stellar CLI are **not** required (compiled WASM is committed in `contracts/wasm/`).
 
 ```bash
-git clone https://github.com/ricoxyz/quittance-stellar && cd quittance-stellar
+git clone https://github.com/oxkirisaki/quittance-stellar && cd quittance-stellar
 ./scripts/demo.sh
 ```
 

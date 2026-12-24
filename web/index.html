@@ -3,514 +3,477 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quittance — Delegated Agent Payments on Stellar</title>
+<title>Quittance — Receipt Viewer · Stellar Testnet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M18 14h28v36l-6-4-6 4-6-4-6 4z' fill='none' stroke='%2358a6ff' stroke-width='4'/%3E%3Cpath d='M25 26h14M25 34h14' stroke='%23bc8cff' stroke-width='4'/%3E%3C/svg%3E">
+<script src="./vendor/stellar-sdk.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0b0e14;--surface:#131720;--surface2:#1a1f2e;--border:#252d3f;
-  --text:#c9d1d9;--text2:#8b949e;--accent:#58a6ff;--green:#3fb950;
-  --red:#f85149;--orange:#d29922;--purple:#bc8cff;--mono:'SF Mono','Cascadia Code','Fira Code',monospace;
+  --bg:#07090f;--surface:#0f131c;--surface2:#161b27;--border:#232b3d;--border2:#2f3a52;
+  --text:#dbe2ec;--text2:#8b97a8;--accent:#58a6ff;--green:#3fb950;--red:#f85149;--orange:#d29922;--purple:#bc8cff;
+  --mono:'SF Mono','Cascadia Code','Fira Code',ui-monospace,Menlo,Consolas,monospace;
 }
 html{font-size:15px}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:radial-gradient(1200px 500px at 50% -200px,#15203a 0%,var(--bg) 70%);color:var(--text);line-height:1.55;min-height:100vh}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:.85em;background:var(--surface2);padding:1px 5px;border-radius:4px}
 
-header{text-align:center;padding:3rem 1rem 2rem;border-bottom:1px solid var(--border)}
-header h1{font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-header p{color:var(--text2);margin-top:.5rem;font-size:.95rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1.5rem;border-bottom:1px solid var(--border);background:rgba(7,9,15,.7);backdrop-filter:blur(8px);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.02em}
+.brand .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--purple));display:inline-flex;align-items:center;justify-content:center;color:#07090f;font-size:.9rem}
+.topbar nav{display:flex;gap:1rem;font-size:.85rem;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--border2);border-radius:999px;padding:2px 10px;font-size:.75rem;color:var(--text2)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
 
-.container{max-width:960px;margin:0 auto;padding:1.5rem 1rem}
+.hero{max-width:1120px;margin:0 auto;padding:2.4rem 1.5rem 1rem}
+.hero h1{font-size:2.1rem;font-weight:750;letter-spacing:-.01em;background:linear-gradient(135deg,#8cc4ff,var(--purple));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--text2);margin-top:.5rem;max-width:820px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chip{font-size:.76rem;border:1px solid var(--border2);background:var(--surface);border-radius:999px;padding:3px 10px;color:var(--text)}
 
-h2{font-size:1.15rem;font-weight:600;margin:2rem 0 1rem;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:.5rem}
+.container{max-width:1120px;margin:0 auto;padding:.5rem 1.5rem 2rem}
+h2{font-size:1.05rem;font-weight:650;margin:2rem 0 .9rem;color:var(--text);display:flex;align-items:center;gap:.5rem}
+h2 .sub{font-weight:400;color:var(--text2);font-size:.8rem}
 
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem}
-.card .label{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text2);margin-bottom:.35rem}
-.card .value{font-family:var(--mono);font-size:.78rem;word-break:break-all;color:var(--text)}
-.card .value a{font-size:.72rem}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem}
+.card .label{font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;color:var(--text2);margin-bottom:.35rem}
+.card .value{font-family:var(--mono);font-size:.76rem;color:var(--text);word-break:break-all;line-height:1.45}
+.card .value a.full{display:block}
+.card .value .lnk{font-size:.72rem}
 
-.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.72rem;font-weight:600;letter-spacing:.03em}
-.badge-pass{background:#1a3a2a;color:var(--green);border:1px solid #2a5a3a}
-.badge-fail{background:#3a1a1a;color:var(--red);border:1px solid #5a2a2a}
-.badge-blocked{background:#3a2a1a;color:var(--orange);border:1px solid #5a3a1a}
+.policy{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-top:.75rem}
+.policy .card{padding:.7rem .9rem}
+.policy .v{font-size:1rem;font-weight:650}
 
-.receipt-list{list-style:none}
-.receipt-list li{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:.75rem 1rem;margin-bottom:.5rem;cursor:pointer;transition:border-color .15s}
-.receipt-list li:hover,.receipt-list li.active{border-color:var(--accent)}
-.receipt-list .meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
-.receipt-list .file{font-family:var(--mono);font-size:.82rem}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.badge-pass{background:rgba(63,185,80,.12);color:var(--green);border:1px solid rgba(63,185,80,.4)}
+.badge-fail{background:rgba(248,81,73,.12);color:var(--red);border:1px solid rgba(248,81,73,.4)}
+.badge-blocked{background:rgba(210,153,34,.12);color:var(--orange);border:1px solid rgba(210,153,34,.4)}
 
-.receipt-detail{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin-top:1rem}
-.receipt-detail pre{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:1rem;overflow-x:auto;font-family:var(--mono);font-size:.75rem;line-height:1.5;white-space:pre-wrap;word-break:break-all;max-height:400px;overflow-y:auto}
+.scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.scenario{cursor:pointer;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.05rem;color:var(--text);font:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
+.scenario:hover{border-color:var(--border2);transform:translateY(-1px)}
+.scenario.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 8px 30px rgba(88,166,255,.08)}
+.scenario .k{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text2)}
+.scenario h3{font-size:.98rem;margin:.25rem 0 .4rem}
+.scenario p{font-size:.8rem;color:var(--text2);margin-top:.5rem}
+.scenario .foot{display:flex;justify-content:space-between;align-items:center;margin-top:.75rem;font-family:var(--mono);font-size:.72rem;color:var(--text2)}
 
-.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:1rem 0}
-.detail-item{background:var(--surface2);border-radius:6px;padding:.75rem}
-.detail-item .dl{font-size:.7rem;text-transform:uppercase;color:var(--text2);letter-spacing:.06em}
-.detail-item .dv{font-family:var(--mono);font-size:.8rem;margin-top:.25rem;word-break:break-all}
+.detail{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-top:1rem;overflow:hidden}
+.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.1rem 1.3rem;border-bottom:1px solid var(--border);background:linear-gradient(180deg,var(--surface2),var(--surface))}
+.detail-head h3{font-size:1.1rem}
+.detail-head .meta{color:var(--text2);font-size:.8rem;margin-top:.2rem}
+.detail-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.2rem;padding:1.2rem 1.3rem}
 
-.hash-match{color:var(--green)}
-.hash-mismatch{color:var(--red)}
+.slip{background:#0a0d14;border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;font-family:var(--mono);font-size:.76rem;line-height:1.65;white-space:pre-wrap;word-break:break-word;color:#cdd6e3;position:relative}
+.slip .slip-title{color:var(--text2);font-family:inherit;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem}
 
-.btn{display:inline-block;padding:.5rem 1.2rem;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-size:.85rem;cursor:pointer;transition:all .15s}
-.btn:hover{background:var(--accent);color:var(--bg)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-content:start}
+.fact{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.6rem .75rem;min-width:0}
+.fact.wide{grid-column:1/-1}
+.fact .k{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text2)}
+.fact .v{font-family:var(--mono);font-size:.78rem;margin-top:.15rem;word-break:break-all}
+.ok{color:var(--green)} .bad{color:var(--red)} .warn{color:var(--orange)} .muted{color:var(--text2)}
 
-.verify-results{margin-top:1rem}
-.verify-results .tx-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem .75rem;background:var(--surface2);border-radius:4px;margin-bottom:.35rem;font-family:var(--mono);font-size:.78rem}
-.tx-status-success{color:var(--green)}
-.tx-status-fail{color:var(--red)}
-.tx-status-pending{color:var(--orange)}
+.section-title{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text2);margin:1rem 0 .5rem}
 
-.scenarios{margin-top:1rem}
-.scenario-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:.75rem}
-.scenario-card h3{font-size:.95rem;margin-bottom:.5rem}
-.scenario-card p{font-size:.85rem;color:var(--text2)}
+.verify{border-top:1px solid var(--border);padding:1.1rem 1.3rem;background:#0c1018}
+.verify-bar{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem 1.15rem;border-radius:8px;border:1px solid var(--accent);background:linear-gradient(180deg,rgba(88,166,255,.18),rgba(88,166,255,.06));color:#cfe4ff;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .15s}
+.btn:hover{background:var(--accent);color:#07090f}
+.btn:disabled{opacity:.5;cursor:progress}
+.btn.secondary{border-color:var(--border2);background:transparent;color:var(--text2);font-weight:500}
+.btn.secondary:hover{color:var(--text);border-color:var(--text2);background:transparent}
+.verify .hint{font-size:.78rem;color:var(--text2)}
+.checks{margin-top:.9rem;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.check{display:grid;grid-template-columns:26px 1fr auto;gap:.6rem;align-items:center;padding:.5rem .8rem;border-bottom:1px solid var(--border);font-size:.82rem}
+.check:last-child{border-bottom:none}
+.check .ico{font-weight:700;text-align:center}
+.check .d{font-family:var(--mono);font-size:.74rem;color:var(--text2);text-align:right;word-break:break-all}
+.verdict{margin-top:.8rem;padding:.7rem .9rem;border-radius:10px;font-weight:700;font-size:.92rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.verdict.pass{background:rgba(63,185,80,.1);border:1px solid rgba(63,185,80,.45);color:var(--green)}
+.verdict.fail{background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.45);color:var(--red)}
+.verdict span.small{font-weight:400;font-size:.76rem;color:var(--text2)}
 
-.note{background:var(--surface2);border-left:3px solid var(--orange);padding:.75rem 1rem;border-radius:0 6px 6px 0;font-size:.85rem;color:var(--text2);margin:1rem 0}
+details.raw{margin-top:1rem}
+details.raw summary{cursor:pointer;color:var(--text2);font-size:.82rem}
+details.raw pre{margin-top:.6rem;background:#0a0d14;border:1px solid var(--border);border-radius:8px;padding:.9rem;overflow:auto;font-family:var(--mono);font-size:.72rem;max-height:420px}
 
-footer{text-align:center;padding:2rem 1rem;color:var(--text2);font-size:.75rem;border-top:1px solid var(--border);margin-top:3rem}
+.explain{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.explain .card p{font-size:.82rem;color:var(--text2);margin-top:.4rem}
+.explain .card h3{font-size:.92rem}
 
-@media(max-width:600px){
-  .detail-grid{grid-template-columns:1fr}
-  .cards{grid-template-columns:1fr}
+footer{text-align:center;padding:2rem 1rem;color:var(--text2);font-size:.76rem;border-top:1px solid var(--border);margin-top:2.5rem}
+
+@media(max-width:900px){
+  .cards,.policy{grid-template-columns:repeat(2,1fr)}
+  .scenarios,.explain{grid-template-columns:1fr}
+  .detail-body{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>Quittance — Delegated Agent Payments with Delivery Escrow on Stellar</h1>
-  <p>Autonomous AI agents purchase on behalf of a human owner, with on-chain policy guardrails, delivery escrow, and cryptographic receipts.</p>
-</header>
-
-<div class="container">
-
-  <!-- Deployment Summary -->
-  <h2>📦 Deployment Summary</h2>
-  <div class="cards" id="deploy-cards">
-    <div class="card"><div class="label">Loading…</div></div>
-  </div>
-
-  <!-- Receipt List -->
-  <h2>🧾 Receipts</h2>
-  <div id="receipt-list-area"><em>Loading receipt index…</em></div>
-
-  <!-- Receipt Detail -->
-  <div id="receipt-detail-area"></div>
-
-  <!-- Scenario Explanations -->
-  <h2>📖 Scenarios</h2>
-  <div class="scenarios">
-    <div class="scenario-card">
-      <h3>A — Happy Path (PASS)</h3>
-      <p>The agent purchases within policy limits. The seller delivers the resource. The escrow releases payment to the seller. The receipt's commit hash, delivered hash, and HTTP body hash all match, proving end-to-end integrity. The order status is <strong>Delivered</strong> and the payout method is <strong>X402Facilitated</strong>.</p>
-    </div>
-    <div class="scenario-card">
-      <h3>B — Policy Guardrail (BLOCKED-BY-POLICY)</h3>
-      <p>The agent attempts a purchase that exceeds the per-transaction cap set by the owner. The AgentAccount contract rejects the call with <strong>PerTxCapExceeded</strong>. No funds move — balances before and after are identical. The receipt records the rejection for audit.</p>
-    </div>
-    <div class="scenario-card">
-      <h3>C — Non-Delivery Refund (FAIL-REFUNDED)</h3>
-      <p>The agent pays into escrow but the seller fails to deliver within the SLA deadline. The escrow auto-refunds the buyer. The HTTP body hash differs from the commit hash (no valid delivery body). The order status is <strong>Refunded</strong> and the refund transaction is confirmed on-chain.</p>
-    </div>
-  </div>
-
+<div class="topbar">
+  <div class="brand"><span class="logo">Q</span> Quittance <span class="pill"><span class="dot"></span> Stellar Testnet</span></div>
+  <nav>
+    <a href="https://github.com/oxkirisaki/quittance-stellar" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="./receipts/demo-output.txt" target="_blank" rel="noopener">Demo log ↗</a>
+  </nav>
 </div>
 
+<section class="hero">
+  <h1>Delegated agent payments, delivery escrow &amp; human-readable receipts</h1>
+  <p>An AI agent spends from an owner-controlled Soroban smart account under on-chain caps, every x402 API purchase is locked in a delivery escrow, and each purchase becomes a signed receipt anyone can check against the live chain.</p>
+  <div class="chips">
+    <span class="chip">x402 v2 · <code>stellar:testnet</code> · <code>exact</code></span>
+    <span class="chip">Facilitator: x402.org</span>
+    <span class="chip">Release path: x402_facilitated</span>
+    <span class="chip">Zero mocks · real testnet transactions</span>
+  </div>
+</section>
+
+<main class="container">
+
+  <h2>Deployment <span class="sub" id="deploy-source"></span></h2>
+  <div class="cards" id="deploy-cards"><div class="card"><div class="label">Loading…</div></div></div>
+  <div class="policy" id="policy-cards"></div>
+
+  <h2>Demo receipts <span class="sub">recorded from <code>./scripts/demo.sh</code> on Stellar Testnet</span></h2>
+  <div class="scenarios" id="scenario-cards"><em class="muted">Loading receipts…</em></div>
+
+  <div id="detail-area"></div>
+
+  <h2>How the three scenarios work</h2>
+  <div class="explain">
+    <div class="card"><h3>A — Happy path</h3><p>The owner sets a spending policy on <code>AgentAccount</code>. The agent signs <code>DeliveryEscrow.pay</code> with its delegated key. The seller publishes the committed response on-chain and is paid through a stock x402 <code>exact</code> payment where the escrow contract itself is the payer, settled by the public facilitator.</p></div>
+    <div class="card"><h3>B — Policy guardrail</h3><p>The agent tries to spend above the owner's per-transaction cap. <code>AgentAccount.__check_auth</code> rejects the authorization with <code>#6 PerTxCapExceeded</code>. The transaction never enters a ledger, so the receipt records the contract error and the unchanged balance.</p></div>
+    <div class="card"><h3>C — Non-delivery refund</h3><p>The seller returns data that does not match its commitment, so it cannot be paid. After the SLA deadline anyone can call <code>DeliveryEscrow.refund</code>, which returns the locked USDC to the paying smart account.</p></div>
+  </div>
+</main>
+
 <footer>
-  Quittance · Stellar Testnet · Built with Soroban smart contracts
+  Quittance · Stellar Hacks: Full Orbit · Static viewer: all checks run in your browser against <code>https://soroban-testnet.stellar.org</code>
 </footer>
 
 <script>
-/* ── Fallback deployment data ─────────────────────────────────────────────── */
-const FALLBACK_DEPLOYMENTS = {
-  agentAccount: {
-    id: "CDSCPBWD3KI75ESP3VPDRHLLF3RWK22M66T2GYFL6GR3TOFRPPAHYAHB",
-    url: "https://stellar.expert/explorer/testnet/contract/CDSCPBWD3KI75ESP3VPDRHLLF3RWK22M66T2GYFL6GR3TOFRPPAHYAHB"
-  },
-  deliveryEscrow: {
-    id: "CC5UD6AU6JBORNWZPSXGLTQSQPKMPAPKTW2VJYSRGJAHVVNF25634IFK",
-    url: "https://stellar.expert/explorer/testnet/contract/CC5UD6AU6JBORNWZPSXGLTQSQPKMPAPKTW2VJYSRGJAHVVNF25634IFK"
-  },
-  sac: "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
-  seller: "GBIMTOJXJ3BZNOZMQDR3KONP5SU3DYGQFXI7DVKJOJGV6LT4UNKQQEO3"
+const RPC_URL = "https://soroban-testnet.stellar.org";
+const EXPLORER = "https://stellar.expert/explorer/testnet";
+const USDC_SAC = "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA";
+
+const SCENARIO_INFO = {
+  happy:      { letter: "A", name: "Happy path",            desc: "Delegated x402 purchase, delivered and released to the seller through the facilitator." },
+  "over-cap": { letter: "B", name: "Policy guardrail",      desc: "Agent tries 0.2 USDC against a 0.1 USDC per-tx cap and is rejected on-chain." },
+  "sla-fail": { letter: "C", name: "Non-delivery refund",   desc: "Seller returns data that breaks its commitment; escrow refunds the payer after the SLA." },
 };
 
-const RPC_URL = "https://soroban-testnet.stellar.org";
-const EXPLORER_BASE = "https://stellar.expert/explorer/testnet";
+let manifest = null;
+let deployment = null;
+let receipts = {};      // file -> receipt json
+let selectedFile = null;
 
-let deployments = null;
-let receiptIndex = null;
-let selectedReceipt = null;
+/* ── helpers ─────────────────────────────────────────────────────────── */
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const short = (a, n = 6) => !a ? "—" : (a.length > n * 2 + 1 ? a.slice(0, n) + "…" + a.slice(-n) : a);
+const usdc = (stroops) => stroops === undefined || stroops === null ? "—" : (Number(stroops) / 1e7).toLocaleString("en-US", { maximumFractionDigits: 7 }) + " USDC";
+const hex = (b) => b == null ? null : Array.from(b instanceof Uint8Array ? b : new Uint8Array(b.data ?? b)).map((x) => x.toString(16).padStart(2, "0")).join("");
+const enumName = (v) => Array.isArray(v) ? v[0] : (v && typeof v === "object" ? Object.keys(v)[0] : v);
+const txUrl = (h) => EXPLORER + "/tx/" + h;
+const contractUrl = (id) => EXPLORER + "/contract/" + id;
+const accountUrl = (id) => EXPLORER + "/account/" + id;
+const txLink = (h, n = 8) => h ? '<a href="' + txUrl(h) + '" target="_blank" rel="noopener" title="' + esc(h) + '">' + esc(short(h, n)) + ' ↗</a>' : '<span class="muted">—</span>';
+const contractLink = (id, n = 6) => id ? '<a href="' + contractUrl(id) + '" target="_blank" rel="noopener" title="' + esc(id) + '">' + esc(short(id, n)) + ' ↗</a>' : '<span class="muted">—</span>';
+const accountLink = (id, n = 6) => id ? '<a href="' + (id.startsWith("C") ? contractUrl(id) : accountUrl(id)) + '" target="_blank" rel="noopener" title="' + esc(id) + '">' + esc(short(id, n)) + ' ↗</a>' : '<span class="muted">—</span>';
 
-/* ── Utility ──────────────────────────────────────────────────────────────── */
-function esc(s) {
-  const d = document.createElement("div");
-  d.textContent = s;
-  return d.innerHTML;
-}
-
-function shortAddr(a, len = 8) {
-  if (!a) return "—";
-  return a.length > len * 2 ? a.slice(0, len) + "…" + a.slice(-len) : a;
-}
-
-function stroopsToUsdc(s) {
-  if (s === undefined || s === null) return "—";
-  return (Number(s) / 10_000_000).toFixed(7).replace(/\.?0+$/, "") + " USDC";
-}
-
-function slaBadge(sla) {
+function badge(sla) {
   if (sla === "PASS") return '<span class="badge badge-pass">PASS</span>';
   if (sla === "FAIL-REFUNDED") return '<span class="badge badge-fail">FAIL-REFUNDED</span>';
   if (sla === "BLOCKED-BY-POLICY") return '<span class="badge badge-blocked">BLOCKED-BY-POLICY</span>';
-  return `<span class="badge">${esc(sla || "?")}</span>`;
+  return '<span class="badge">' + esc(sla) + "</span>";
 }
 
-function txLink(hash) {
-  if (!hash) return "—";
-  return `<a href="${EXPLORER_BASE}/tx/${esc(hash)}" target="_blank" rel="noopener">${shortAddr(hash, 10)}</a>`;
-}
-
-function contractLink(id) {
-  if (!id) return "—";
-  return `<a href="${EXPLORER_BASE}/contract/${esc(id)}" target="_blank" rel="noopener">${shortAddr(id, 10)}</a>`;
-}
-
-/* ── Fetch helpers ────────────────────────────────────────────────────────── */
+// Static hosts answer missing files with 404; only request paths that exist to keep the console clean.
 async function fetchJSON(path) {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error("HTTP " + r.status + " for " + path);
+  return r.json();
+}
+async function fetchText(path) {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error("HTTP " + r.status + " for " + path);
+  return r.text();
+}
+
+/* ── Stellar RPC helpers (read-only simulation) ──────────────────────── */
+let rpcServer = null;
+function server() {
+  if (!rpcServer) rpcServer = new StellarSdk.rpc.Server(RPC_URL);
+  return rpcServer;
+}
+async function simulateRead(contractId, method, args = []) {
+  const sourceId = deployment?.accounts?.seller;
+  const src = new StellarSdk.Account(sourceId, "0");
+  const tx = new StellarSdk.TransactionBuilder(src, { fee: "100", networkPassphrase: StellarSdk.Networks.TESTNET })
+    .addOperation(new StellarSdk.Contract(contractId).call(method, ...args))
+    .setTimeout(30).build();
+  const sim = await server().simulateTransaction(tx);
+  if (StellarSdk.rpc.Api.isSimulationError(sim)) throw new Error(sim.error);
+  return StellarSdk.scValToNative(sim.result.retval);
+}
+const u64 = (n) => StellarSdk.nativeToScVal(BigInt(n), { type: "u64" });
+const addr = (a) => StellarSdk.nativeToScVal(a, { type: "address" });
+
+async function sha256Hex(bytes) {
+  const d = await crypto.subtle.digest("SHA-256", bytes);
+  return hex(new Uint8Array(d));
+}
+
+async function verifySignature(receipt) {
+  const { signature, ...unsigned } = receipt;
+  if (!signature || signature.algorithm !== "ed25519") return false;
+  const msg = new TextEncoder().encode(JSON.stringify(unsigned));
+  const sig = Uint8Array.from(signature.value.match(/../g).map((b) => parseInt(b, 16)));
   try {
-    const r = await fetch(path);
-    if (!r.ok) return null;
-    return await r.json();
-  } catch {
-    return null;
+    const raw = StellarSdk.StrKey.decodeEd25519PublicKey(signature.signer);
+    const key = await crypto.subtle.importKey("raw", raw, { name: "Ed25519" }, false, ["verify"]);
+    return await crypto.subtle.verify({ name: "Ed25519" }, key, sig, msg);
+  } catch (e) {
+    // Fallback for browsers without WebCrypto Ed25519
+    return StellarSdk.Keypair.fromPublicKey(signature.signer).verify(Buffer.from(msg), Buffer.from(sig));
   }
 }
 
-async function rpcGetTransaction(hash) {
-  const resp = await fetch(RPC_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      jsonrpc: "2.0",
-      id: 1,
-      method: "getTransaction",
-      params: { hash }
-    })
-  });
-  const json = await resp.json();
-  return json.result ?? json.error ?? null;
+/* ── rendering ───────────────────────────────────────────────────────── */
+function renderDeployment() {
+  const d = deployment;
+  const aa = d.contracts.agentAccount.contractId;
+  const esc_ = d.contracts.deliveryEscrow.contractId;
+  const sac = d.asset?.sac ?? USDC_SAC;
+  const seller = d.accounts.seller;
+  document.getElementById("deploy-cards").innerHTML = [
+    ["AgentAccount (smart account)", aa, contractUrl(aa), d.contracts.agentAccount.deployTx],
+    ["DeliveryEscrow", esc_, contractUrl(esc_), d.contracts.deliveryEscrow.deployTx],
+    ["Testnet USDC (SAC)", sac, contractUrl(sac), null],
+    ["Seller account", seller, accountUrl(seller), null],
+  ].map(([label, id, url, deployTx]) => '<div class="card"><div class="label">' + label + '</div><div class="value"><a class="full" href="' + url + '" target="_blank" rel="noopener" title="' + esc(id) + '">' + esc(id) + '</a>' +
+    (deployTx ? '<span class="lnk muted">deploy tx </span>' + txLink(deployTx, 6) : '<span class="lnk"><a href="' + url + '" target="_blank" rel="noopener">Stellar Expert ↗</a></span>') +
+    "</div></div>").join("");
 }
 
-/* ── Render deployment cards ──────────────────────────────────────────────── */
-function renderDeployments(d) {
-  const container = document.getElementById("deploy-cards");
-  const agentId = d.contracts?.agentAccount?.contractId ?? FALLBACK_DEPLOYMENTS.agentAccount.id;
-  const escrowId = d.contracts?.deliveryEscrow?.contractId ?? FALLBACK_DEPLOYMENTS.deliveryEscrow.id;
-  const sac = d.asset?.sac ?? FALLBACK_DEPLOYMENTS.sac;
-  const seller = d.accounts?.seller ?? FALLBACK_DEPLOYMENTS.seller;
-
-  container.innerHTML = `
-    <div class="card">
-      <div class="label">AgentAccount Contract</div>
-      <div class="value">${esc(agentId)}<br><a href="${EXPLORER_BASE}/contract/${esc(agentId)}" target="_blank">View on Stellar Expert ↗</a></div>
-    </div>
-    <div class="card">
-      <div class="label">DeliveryEscrow Contract</div>
-      <div class="value">${esc(escrowId)}<br><a href="${EXPLORER_BASE}/contract/${esc(escrowId)}" target="_blank">View on Stellar Expert ↗</a></div>
-    </div>
-    <div class="card">
-      <div class="label">USDC (SAC)</div>
-      <div class="value">${esc(sac)}<br><a href="${EXPLORER_BASE}/contract/${esc(sac)}" target="_blank">View on Stellar Expert ↗</a></div>
-    </div>
-    <div class="card">
-      <div class="label">Seller</div>
-      <div class="value">${esc(seller)}<br><a href="${EXPLORER_BASE}/account/${esc(seller)}" target="_blank">View on Stellar Expert ↗</a></div>
-    </div>
-  `;
+async function renderPolicy() {
+  const el = document.getElementById("policy-cards");
+  const p = deployment.initialPolicy ?? {};
+  let live = null, ownerHex = null;
+  try {
+    live = await simulateRead(deployment.contracts.agentAccount.contractId, "get_policy");
+    ownerHex = hex(await simulateRead(deployment.contracts.agentAccount.contractId, "owner"));
+  } catch (e) { /* fall back to deployment snapshot */ }
+  const perTx = live ? live.per_tx_cap : p.perTxCapStroops;
+  const win = live ? live.window_cap : p.windowCapStroops;
+  const winSecs = live ? live.window_secs : p.windowSecs;
+  const paused = live ? live.paused : p.paused;
+  ownerHex = ownerHex ?? deployment.accounts.ownerPubkeyHex;
+  let ownerG = deployment.accounts.owner;
+  try { ownerG = StellarSdk.StrKey.encodeEd25519PublicKey(Uint8Array.from(ownerHex.match(/../g).map((b) => parseInt(b, 16)))); } catch {}
+  const agentKey = deployment.accounts.agent;
+  el.innerHTML = [
+    ["Owner (sets policy)", '<a href="' + accountUrl(ownerG) + '" target="_blank" rel="noopener" title="' + esc(ownerG) + '">' + esc(short(ownerG, 6)) + " ↗</a>"],
+    ["Delegated agent key", '<a href="' + accountUrl(agentKey) + '" target="_blank" rel="noopener" title="' + esc(agentKey) + '">' + esc(short(agentKey, 6)) + " ↗</a>"],
+    ["Per-tx cap", esc(usdc(perTx))],
+    ["Window cap", esc(usdc(win)) + ' <span class="muted" style="font-size:.75rem">/ ' + esc(String(winSecs)) + "s</span>"],
+    ["Agent paused", paused ? '<span class="bad">yes</span>' : '<span class="ok">no</span>'],
+  ].map(([k, v]) => '<div class="card"><div class="label">' + k + (live ? ' <span class="ok" title="read live from Stellar Testnet RPC">● live</span>' : "") + '</div><div class="value v">' + v + "</div></div>").join("");
 }
 
-/* ── Render receipt list ──────────────────────────────────────────────────── */
-function renderReceiptList(index) {
-  const area = document.getElementById("receipt-list-area");
-  if (!index || !Array.isArray(index) || index.length === 0) {
-    area.innerHTML = '<div class="note">No receipts found. Run <code>./scripts/demo.sh</code> first.</div>';
-    return;
-  }
-
-  // Deduplicate by file
-  const seen = new Set();
-  const unique = [];
-  for (const entry of index) {
-    const file = typeof entry === "string" ? entry : entry.file;
-    if (file && !seen.has(file)) {
-      seen.add(file);
-      unique.push(typeof entry === "string" ? { file: entry } : entry);
-    }
-  }
-
-  // Sort newest first (by timestamp if available, otherwise reverse order)
-  unique.sort((a, b) => {
-    const ta = a.timestamp ?? a.createdAt ?? "";
-    const tb = b.timestamp ?? b.createdAt ?? "";
-    return tb.localeCompare(ta);
-  });
-
-  let html = '<ul class="receipt-list">';
-  for (const entry of unique) {
-    const file = entry.file;
-    const scenario = entry.scenario ?? "";
-    const sla = entry.sla ?? "";
-    html += `<li data-file="${esc(file)}" onclick="selectReceipt('${esc(file)}')">
-      <div class="meta">
-        <span class="file">${esc(file)}</span>
-        <span>${slaBadge(sla)} ${scenario ? `<span style="color:var(--text2);font-size:.78rem;margin-left:.5rem">${esc(scenario)}</span>` : ""}</span>
-      </div>
-    </li>`;
-  }
-  html += "</ul>";
-  area.innerHTML = html;
+function renderScenarioCards() {
+  const el = document.getElementById("scenario-cards");
+  el.innerHTML = manifest.map((m) => {
+    const info = SCENARIO_INFO[m.scenario] ?? { letter: "•", name: m.scenario, desc: "" };
+    const r = receipts[m.file];
+    const amount = r ? usdc(r.purchase?.amountStroops) : "";
+    return '<button class="scenario" data-file="' + esc(m.file) + '" onclick="selectReceipt(\'' + esc(m.file) + '\')">' +
+      '<div class="k">Scenario ' + info.letter + "</div><h3>" + esc(info.name) + "</h3>" + badge(m.sla) +
+      "<p>" + esc(info.desc) + "</p>" +
+      '<div class="foot"><span>' + esc(m.file) + "</span><span>" + esc(amount) + "</span></div></button>";
+  }).join("");
 }
 
-/* ── Select and render a receipt ──────────────────────────────────────────── */
+function fact(k, v, wide = false) {
+  return '<div class="fact' + (wide ? " wide" : "") + '"><div class="k">' + k + '</div><div class="v">' + v + "</div></div>";
+}
+
 async function selectReceipt(file) {
-  // Highlight active
-  document.querySelectorAll(".receipt-list li").forEach(li => {
-    li.classList.toggle("active", li.dataset.file === file);
-  });
+  selectedFile = file;
+  document.querySelectorAll(".scenario").forEach((b) => b.classList.toggle("active", b.dataset.file === file));
+  const r = receipts[file];
+  const area = document.getElementById("detail-area");
+  if (!r) { area.innerHTML = '<div class="note">Receipt not found: ' + esc(file) + "</div>"; return; }
+  let slip = "";
+  try { slip = await fetchText("./receipts/" + file.replace(/\.json$/, ".txt")); } catch { slip = "(text slip not available)"; }
 
-  const area = document.getElementById("receipt-detail-area");
-  area.innerHTML = "<em>Loading receipt…</em>";
+  const h = r.hashes ?? {}, t = r.transactions ?? {}, a = r.authorization ?? {}, o = r.order ?? {};
+  const info = SCENARIO_INFO[r.scenario] ?? { letter: "", name: r.scenario };
+  const match = h.commitHash && h.commitHash === h.httpBodyHash;
+  const created = r.timestamps?.createdAt ? new Date(r.timestamps.createdAt).toISOString().replace("T", " ").replace(".000Z", " UTC").replace("Z", " UTC") : "—";
 
-  const receipt = (await fetchJSON(`receipts/${file}`)) || (await fetchJSON(`../receipts/${file}`));
-  if (!receipt) {
-    area.innerHTML = `<div class="note">Could not load receipt: ../receipts/${esc(file)}. Run <code>./scripts/demo.sh</code> first.</div>`;
+  let outcome = "";
+  if (r.scenario === "happy") outcome = '<span class="ok">Delivered · payout ' + esc(o.payout) + "</span>";
+  else if (r.scenario === "sla-fail") outcome = '<span class="bad">Refunded to payer after SLA</span>';
+  else outcome = '<span class="warn">' + esc(r.rejection?.contractError ?? "blocked") + "</span>";
+
+  const facts = [
+    fact("Amount", esc(usdc(r.purchase?.amountStroops)) + ' <span class="muted">(' + esc(r.purchase?.amountStroops) + " stroops)</span>"),
+    fact("Order", r.orderId ? "#" + esc(r.orderId) + " · " + esc(o.status) : '<span class="muted">none (rejected before lock)</span>'),
+    fact("What was bought", esc(r.purchase?.method ?? "GET") + " " + esc((r.purchase?.url ?? "").replace(/^https?:\/\/[^/]+/, "")) + '<br><span class="muted">' + esc(r.purchase?.reason ?? "") + "</span>", true),
+    fact("Payer (AgentAccount)", contractLink(a.agentAccount, 10)),
+    fact("Authorized by", "owner " + esc(short(a.ownerPubkeyHex, 6)) + "<br>delegate " + accountLink(a.agentPublicKey, 6) + ' <span class="muted">(role ' + esc(a.role ?? "Agent") + ")</span>"),
+    fact("Per-tx cap / window cap", esc(usdc(a.policy?.perTxCapStroops)) + " / " + esc(usdc(a.policy?.windowCapStroops))),
+    fact("Outcome", outcome, true),
+    fact("Commit hash (seller)", esc(h.commitHash ?? "—"), true),
+    fact("HTTP body hash (received by agent)", h.httpBodyHash ? esc(h.httpBodyHash) : '<span class="muted">— (no payload delivered)</span>', true),
+    fact("On-chain delivered hash", h.deliveredHash ? esc(h.deliveredHash) : '<span class="muted">— (nothing published)</span>', true),
+    fact("Hash check", r.scenario === "happy" ? (match && h.deliveredHash === h.commitHash ? '<span class="ok">✔ commit = HTTP body = on-chain delivery</span>' : '<span class="bad">✘ mismatch</span>') : (h.httpBodyHash ? '<span class="warn">✘ HTTP body ≠ commitment → not delivered</span>' : '<span class="muted">n/a — payment blocked by policy</span>'), true),
+  ];
+  const txNames = { lock: "Escrow lock", beginRelease: "begin_release (publish body)", release: "x402 release (facilitator)", refund: "Refund", policyCheck: "Policy check" };
+  for (const [k, v] of Object.entries(t)) {
+    if (v && v.hash) facts.push(fact(txNames[k] ?? k, txLink(v.hash, 12)));
+  }
+  if (r.scenario === "over-cap" && r.balances) {
+    facts.push(fact("AgentAccount balance", esc(usdc(r.balances.agentAccountBefore)) + " → " + esc(usdc(r.balances.agentAccountAfter)) + (r.balances.unchanged ? ' <span class="ok">(unchanged)</span>' : ""), true));
+  }
+  facts.push(fact("Receipt signature", "ed25519 by " + accountLink(r.signature?.signer, 6) + '<br><span class="muted">' + esc(short(r.signature?.value, 12)) + "</span>", true));
+
+  area.innerHTML = '<div class="detail" id="detail">' +
+    '<div class="detail-head"><div><h3>Scenario ' + esc(info.letter) + " — " + esc(info.name) + "</h3>" +
+    '<div class="meta">' + esc(r.title ?? "") + " · " + esc(file) + " · created " + esc(created) + "</div></div><div>" + badge(r.sla) + "</div></div>" +
+    '<div class="detail-body"><div><div class="slip"><div class="slip-title">Human-readable receipt</div>' + esc(slip.trim()) + "</div>" +
+    '<details class="raw"><summary>Show raw signed receipt JSON</summary><pre>' + esc(JSON.stringify(r, null, 2)) + "</pre></details></div>" +
+    '<div class="facts">' + facts.join("") + "</div></div>" +
+    '<div class="verify"><div class="verify-bar"><button class="btn" id="btn-verify" onclick="verifySelected()">✓ Verify on Stellar Testnet</button>' +
+    '<span class="hint">Runs in your browser: ed25519 signature, every tx via Soroban RPC, live order state, policy and payload hash.</span></div>' +
+    '<div id="verify-output"></div></div></div>';
+}
+window.selectReceipt = selectReceipt;
+
+/* ── live verification ───────────────────────────────────────────────── */
+async function verifySelected() {
+  const r = receipts[selectedFile];
+  if (!r) return;
+  const btn = document.getElementById("btn-verify");
+  const out = document.getElementById("verify-output");
+  btn.disabled = true;
+  btn.textContent = "Verifying against Stellar Testnet…";
+  const checks = [];
+  const add = (pass, label, detail = "") => checks.push({ pass, label, detail });
+  const render = () => {
+    out.innerHTML = '<div class="checks">' + checks.map((c) => '<div class="check"><span class="ico ' + (c.pass ? "ok" : "bad") + '">' + (c.pass ? "✔" : "✘") + '</span><span>' + c.label + '</span><span class="d">' + c.detail + "</span></div>").join("") + "</div>";
+  };
+
+  try {
+    const aa = r.contracts?.agentAccount?.id;
+    const escrow = r.contracts?.deliveryEscrow?.id;
+
+    add(await verifySignature(r), "Receipt signature (ed25519) by delegated agent key", esc(short(r.signature?.signer, 8)));
+
+    add(aa === deployment.contracts.agentAccount.contractId && escrow === deployment.contracts.deliveryEscrow.contractId,
+      "Contract IDs match the deployment", contractLink(aa, 6) + " · " + contractLink(escrow, 6));
+
+    const policy = await simulateRead(aa, "get_policy");
+    add(hex(policy.agent_pubkey) === r.authorization?.agentPubkeyHex, "Delegated agent key matches on-chain policy", esc(short(r.authorization?.agentPublicKey, 8)));
+    add(policy.escrow === escrow, "Policy scopes the agent to this DeliveryEscrow", contractLink(policy.escrow, 6));
+
+    for (const [name, tx] of Object.entries(r.transactions ?? {})) {
+      if (!tx || !tx.hash) continue;
+      const res = await server().getTransaction(tx.hash);
+      add(res.status === "SUCCESS", "Transaction <b>" + esc(name) + "</b> succeeded on Stellar Testnet", txLink(tx.hash, 8) + " · " + esc(res.status) + (res.ledger ? " · ledger " + res.ledger : ""));
+    }
+
+    if (r.scenario === "over-cap") {
+      const attempted = BigInt(r.purchase.amountStroops);
+      const cap = BigInt(policy.per_tx_cap);
+      add(attempted > cap, "Attempted amount exceeds on-chain per-tx cap", esc(usdc(attempted)) + " > " + esc(usdc(cap)));
+      add(/PerTxCapExceeded/.test(r.rejection?.contractError ?? ""), "Rejected by AgentAccount.__check_auth", esc(r.rejection?.contractError ?? "—"));
+      const bal = await simulateRead(policy.token ?? USDC_SAC, "balance", [addr(aa)]);
+      add(String(bal) === String(r.balances?.agentAccountAfter) && r.balances?.unchanged === true, "No funds moved (live AgentAccount balance unchanged)", esc(usdc(String(bal))));
+      add(Object.values(r.transactions ?? {}).every((x) => !x), "No escrow order was created", "no lock transaction");
+    } else {
+      const order = await simulateRead(escrow, "get_order", [u64(r.orderId)]);
+      const status = enumName(order?.status);
+      const payout = enumName(order?.payout);
+      if (r.scenario === "happy") {
+        add(status === "Delivered", "Escrow order #" + esc(r.orderId) + " status is Delivered", "live: " + esc(status));
+        add(payout === "X402Facilitated", "Seller paid via stock x402 exact with the escrow as payer", "payout: " + esc(payout));
+      } else {
+        add(status === "Refunded", "Escrow order #" + esc(r.orderId) + " status is Refunded", "live: " + esc(status));
+        add(r.hashes.httpBodyHash !== r.hashes.commitHash, "HTTP body received by agent did not match commitment", esc(short(r.hashes.httpBodyHash, 6)) + " ≠ " + esc(short(r.hashes.commitHash, 6)));
+      }
+      add(hex(order?.commit_hash) === r.hashes.commitHash, "On-chain commitment equals receipt commit hash", esc(short(r.hashes.commitHash, 8)));
+      add(String(order?.amount) === String(r.purchase.amountStroops), "On-chain order amount equals receipt amount", esc(usdc(order?.amount)));
+      add(order?.payer === aa, "Order payer is the AgentAccount smart account", contractLink(order?.payer, 6));
+      if (r.scenario === "happy") {
+        const body = await simulateRead(escrow, "get_release_body", [u64(r.orderId)]);
+        const bodyHash = body ? await sha256Hex(body instanceof Uint8Array ? body : new Uint8Array(body)) : null;
+        add(bodyHash === r.hashes.commitHash, "sha256(response published on-chain) equals commitment", esc(short(bodyHash, 8)));
+        add(r.hashes.httpBodyHash === r.hashes.commitHash, "HTTP response received by agent equals commitment", esc(short(r.hashes.httpBodyHash, 8)));
+      }
+    }
+  } catch (e) {
+    add(false, "Verification error", esc(e?.message ?? String(e)));
+  }
+
+  render();
+  const passed = checks.filter((c) => c.pass).length;
+  const all = checks.length > 0 && passed === checks.length;
+  out.innerHTML += '<div class="verdict ' + (all ? "pass" : "fail") + '" id="verdict" data-result="' + (all ? "VERIFIED" : "FAILED") + '">' +
+    "<span>" + (all ? "✔ VERIFIED on Stellar Testnet" : "✘ Verification failed") + " · " + passed + "/" + checks.length + " checks passed</span>" +
+    '<span class="small">checked live at ' + new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC</span></div>";
+  btn.disabled = false;
+  btn.textContent = "✓ Verify on Stellar Testnet";
+}
+window.verifySelected = verifySelected;
+
+/* ── init ────────────────────────────────────────────────────────────── */
+async function init() {
+  // GitHub Pages serves only docs/, the Express seller serves web/ with /receipts and /deployments,
+  // and opening web/index.html from disk needs ../. Pick the base that has the manifest.
+  const candidates = [".", ".."];
+  let base = null;
+  for (const b of candidates) {
+    try { manifest = await fetchJSON(b + "/receipts/index.json"); base = b; break; } catch {}
+  }
+  if (!manifest) {
+    document.getElementById("scenario-cards").innerHTML = '<em class="muted">No receipts found. Run <code>./scripts/demo.sh</code>.</em>';
     return;
   }
-
-  selectedReceipt = receipt;
-  renderReceiptDetail(receipt, file);
-}
-
-function renderReceiptDetail(receipt, file) {
-  const area = document.getElementById("receipt-detail-area");
-  const auth = receipt.authorization ?? {};
-  const purchase = receipt.purchase ?? {};
-  const hashes = receipt.hashes ?? {};
-  const txs = receipt.transactions ?? {};
-  const order = receipt.order ?? {};
-  const contracts = receipt.contracts ?? {};
-
-  const hashesMatch = hashes.commitHash && hashes.commitHash === hashes.deliveredHash && hashes.deliveredHash === hashes.httpBodyHash;
-  const hashesDiffer = hashes.commitHash && hashes.httpBodyHash && hashes.commitHash !== hashes.httpBodyHash;
-
-  let html = `
-    <div class="receipt-detail">
-      <h2 style="margin-top:0">Receipt: ${esc(file)}</h2>
-      <p style="margin-bottom:1rem">${slaBadge(receipt.sla)} <strong>${esc(receipt.scenario)}</strong> — ${esc(receipt.title ?? "")}</p>
-
-      <div class="detail-grid">
-        <div class="detail-item">
-          <div class="dl">Order ID</div>
-          <div class="dv">${esc(String(receipt.orderId ?? "—"))}</div>
-        </div>
-        <div class="detail-item">
-          <div class="dl">Amount</div>
-          <div class="dv">${esc(stroopsToUsdc(purchase.amountStroops))} (${esc(String(purchase.amountStroops ?? "—"))} stroops)</div>
-        </div>
-        <div class="detail-item">
-          <div class="dl">Owner Pubkey</div>
-          <div class="dv">${esc(auth.ownerPubkeyHex ?? "—")}</div>
-        </div>
-        <div class="detail-item">
-          <div class="dl">Agent Public Key</div>
-          <div class="dv">${esc(auth.agentPublicKey ?? "—")}</div>
-        </div>
-        <div class="detail-item">
-          <div class="dl">Order Status</div>
-          <div class="dv">${esc(String(order.status ?? "—"))}</div>
-        </div>
-        <div class="detail-item">
-          <div class="dl">Release Path</div>
-          <div class="dv">${esc(receipt.releasePath ?? "—")}</div>
-        </div>
-        <div class="detail-item">
-          <div class="dl">Purchase URL</div>
-          <div class="dv">${esc(purchase.url ?? "—")}</div>
-        </div>
-        <div class="detail-item">
-          <div class="dl">Asset</div>
-          <div class="dv">${esc(purchase.asset ?? "—")}</div>
-        </div>
-      </div>
-
-      <h3 style="font-size:.9rem;margin:1rem 0 .5rem;color:var(--text2)">Hashes</h3>
-      <div class="detail-grid">
-        <div class="detail-item">
-          <div class="dl">Request Hash</div>
-          <div class="dv">${esc(hashes.requestHash ?? "—")}</div>
-        </div>
-        <div class="detail-item">
-          <div class="dl">Commit Hash</div>
-          <div class="dv">${esc(hashes.commitHash ?? "—")}</div>
-        </div>
-        <div class="detail-item">
-          <div class="dl">HTTP Body Hash</div>
-          <div class="dv">${esc(hashes.httpBodyHash ?? "—")}</div>
-        </div>
-        <div class="detail-item">
-          <div class="dl">Delivered Hash</div>
-          <div class="dv">${esc(hashes.deliveredHash ?? "—")}</div>
-        </div>
-      </div>
-      <p style="font-size:.82rem;margin-bottom:1rem">
-        ${hashesMatch ? '<span class="hash-match">✔ All hashes match (commit == delivered == httpBody)</span>' : ""}
-        ${hashesDiffer ? '<span class="hash-mismatch">✘ commitHash ≠ httpBodyHash (expected for refund scenario)</span>' : ""}
-        ${!hashesMatch && !hashesDiffer ? '<span style="color:var(--text2)">Hash comparison inconclusive</span>' : ""}
-      </p>
-
-      <h3 style="font-size:.9rem;margin:1rem 0 .5rem;color:var(--text2)">Transactions</h3>
-      <div class="detail-grid">
-        ${Object.entries(txs).map(([name, tx]) => `
-          <div class="detail-item">
-            <div class="dl">${esc(name)}</div>
-            <div class="dv">${tx && tx.hash ? txLink(tx.hash) : '<span style="color:var(--text2)">null</span>'}</div>
-          </div>
-        `).join("")}
-      </div>
-
-      <h3 style="font-size:.9rem;margin:1rem 0 .5rem;color:var(--text2)">Contracts</h3>
-      <div class="detail-grid">
-        <div class="detail-item">
-          <div class="dl">AgentAccount</div>
-          <div class="dv">${contractLink(contracts.agentAccount?.id)}</div>
-        </div>
-        <div class="detail-item">
-          <div class="dl">DeliveryEscrow</div>
-          <div class="dv">${contractLink(contracts.deliveryEscrow?.id)}</div>
-        </div>
-      </div>
-
-      <h3 style="font-size:.9rem;margin:1rem 0 .5rem;color:var(--text2)">Policy</h3>
-      <div class="detail-grid">
-        <div class="detail-item">
-          <div class="dl">Per-TX Cap</div>
-          <div class="dv">${esc(stroopsToUsdc(auth.policy?.perTxCapStroops))}</div>
-        </div>
-        <div class="detail-item">
-          <div class="dl">Window Cap</div>
-          <div class="dv">${esc(stroopsToUsdc(auth.policy?.windowCapStroops))}</div>
-        </div>
-        <div class="detail-item">
-          <div class="dl">Window (secs)</div>
-          <div class="dv">${esc(String(auth.policy?.windowSecs ?? "—"))}</div>
-        </div>
-        <div class="detail-item">
-          <div class="dl">Agent Expiry</div>
-          <div class="dv">${esc(String(auth.policy?.agentExpiry ?? "—"))}</div>
-        </div>
-      </div>
-
-      <h3 style="font-size:.9rem;margin:1rem 0 .5rem;color:var(--text2)">Raw Receipt JSON</h3>
-      <pre>${esc(JSON.stringify(receipt, null, 2))}</pre>
-
-      <div style="margin-top:1.5rem">
-        <button class="btn" id="btn-verify" onclick="verifyOnChain()">🔍 Verify on Stellar Testnet RPC</button>
-        <div id="verify-output" class="verify-results"></div>
-      </div>
-    </div>
-  `;
-
-  area.innerHTML = html;
-}
-
-/* ── On-chain verification ────────────────────────────────────────────────── */
-async function verifyOnChain() {
-  if (!selectedReceipt) return;
-
-  const btn = document.getElementById("btn-verify");
-  const output = document.getElementById("verify-output");
-  btn.disabled = true;
-  btn.textContent = "⏳ Verifying…";
-  output.innerHTML = "";
-
-  const txs = selectedReceipt.transactions ?? {};
-  const results = [];
-
-  for (const [name, tx] of Object.entries(txs)) {
-    if (!tx || !tx.hash) {
-      results.push({ name, hash: null, status: "null" });
-      continue;
-    }
-    try {
-      const result = await rpcGetTransaction(tx.hash);
-      if (result && result.status) {
-        results.push({
-          name,
-          hash: tx.hash,
-          status: result.status,
-          ledger: result.ledger ?? "?"
-        });
-      } else {
-        results.push({ name, hash: tx.hash, status: "NOT_FOUND", ledger: "?" });
-      }
-    } catch (e) {
-      results.push({ name, hash: tx.hash, status: "ERROR: " + e.message, ledger: "?" });
+  for (const name of ["runtime.json", "testnet.json"]) {
+    try { deployment = await fetchJSON(base + "/deployments/" + name); document.getElementById("deploy-source").textContent = "· deployments/" + name; break; } catch {}
+  }
+  if (!deployment) {
+    const first = manifest[0] && null;
+    document.getElementById("deploy-cards").innerHTML = '<div class="card"><div class="label">Deployment file not found</div></div>';
+    return;
+  }
+  // receipts may reference a different deployment than testnet.json (fresh demo deployment)
+  for (const m of manifest) {
+    try { receipts[m.file] = await fetchJSON(base + "/receipts/" + m.file); } catch (e) { console.warn(e); }
+  }
+  const anyReceipt = Object.values(receipts)[0];
+  if (anyReceipt && anyReceipt.contracts?.agentAccount?.id !== deployment.contracts.agentAccount.contractId) {
+    // prefer the deployment the receipts were produced on, if available
+    for (const name of ["runtime.json", "testnet.json"]) {
+      try {
+        const d = await fetchJSON(base + "/deployments/" + name);
+        if (d.contracts.agentAccount.contractId === anyReceipt.contracts.agentAccount.id) { deployment = d; document.getElementById("deploy-source").textContent = "· deployments/" + name; break; }
+      } catch {}
     }
   }
-
-  let html = '<h3 style="font-size:.9rem;margin:1rem 0 .5rem;color:var(--text2)">Transaction Verification Results</h3>';
-
-  for (const r of results) {
-    const statusClass = r.status === "SUCCESS" ? "tx-status-success" :
-                        r.status === "null" ? "tx-status-pending" : "tx-status-fail";
-    html += `<div class="tx-row">
-      <span>${esc(r.name)}: ${r.hash ? txLink(r.hash) : "—"}</span>
-      <span class="${statusClass}">${esc(r.status)}${r.ledger && r.ledger !== "?" ? " (ledger " + esc(String(r.ledger)) + ")" : ""}</span>
-    </div>`;
-  }
-
-  html += `<p style="margin-top:.75rem;font-size:.8rem;color:var(--text2)">
-    ℹ️ Ed25519 signature verification is performed by <code>scripts/verify-receipt.mjs</code> (WebCrypto Ed25519 support is not universally available in browsers).
-  </p>`;
-
-  const allSuccess = results.every(r => r.status === "SUCCESS" || r.status === "null");
-  html += `<p style="margin-top:.5rem;font-weight:600;font-size:.9rem">
-    ${allSuccess
-      ? '<span style="color:var(--green)">✔ All transactions verified on-chain</span>'
-      : '<span style="color:var(--red)">✘ Some transactions failed verification</span>'}
-  </p>`;
-
-  output.innerHTML = html;
-  btn.disabled = false;
-  btn.textContent = "🔍 Verify on Stellar Testnet RPC";
+  renderDeployment();
+  renderScenarioCards();
+  renderPolicy();
+  if (manifest[0]) await selectReceipt(manifest[0].file);
 }
-
-/* ── Init ─────────────────────────────────────────────────────────────────── */
-async function init() {
-  // Try to load deployments
-  let deployData = await fetchJSON("deployments/runtime.json");
-  if (!deployData) deployData = await fetchJSON("deployments/testnet.json");
-  if (!deployData) deployData = await fetchJSON("../deployments/runtime.json");
-  if (!deployData) deployData = await fetchJSON("../deployments/testnet.json");
-  if (!deployData) {
-    deployData = FALLBACK_DEPLOYMENTS;
-  }
-  deployments = deployData;
-  renderDeployments(deployments);
-
-  // Load receipt index
-  receiptIndex = (await fetchJSON("receipts/index.json")) || (await fetchJSON("../receipts/index.json"));
-  if (receiptIndex) {
-    renderReceiptList(receiptIndex);
-  } else {
-    document.getElementById("receipt-list-area").innerHTML =
-      '<div class="note">No receipt index found. Run <code>./scripts/demo.sh</code> first.</div>';
-  }
-}
-
 init();
 </script>
 </body>

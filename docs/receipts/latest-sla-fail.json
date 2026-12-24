@@ -1,0 +1,79 @@
+{
+  "receiptVersion": 1,
+  "scenario": "sla-fail",
+  "title": "SLA failure and refund – singapore",
+  "orderId": "5",
+  "sla": "FAIL-REFUNDED",
+  "purchase": {
+    "method": "GET",
+    "url": "http://127.0.0.1:4021/api/quote-bad?city=singapore",
+    "city": "singapore",
+    "reason": "agent buys brief but seller returns corrupted data",
+    "amountStroops": "100000",
+    "amountUsdc": "0.01",
+    "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+  },
+  "authorization": {
+    "agentAccount": "CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O",
+    "ownerPubkeyHex": "6abd3f1930dc184b60952ba8fb7323fb382170785c560a1bb0ee01e9eee8cf06",
+    "agentPubkeyHex": "c11167f151ef57c475ebba16be89d454ea7eb9b1b6ec7a76f41dff5b26b60e74",
+    "agentPublicKey": "GDARCZ7RKHXVPRDV5O5BNPUJ2RKOU7VZWG3OY6TW6QO76WZGWYHHJFRG",
+    "role": "Agent",
+    "policy": {
+      "perTxCapStroops": "1000000",
+      "windowCapStroops": "5000000",
+      "windowSecs": 3600,
+      "agentExpiry": 1893456000,
+      "escrow": "CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ",
+      "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "paused": false
+    }
+  },
+  "seller": "http://127.0.0.1:4021",
+  "escrow": "CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ",
+  "hashes": {
+    "requestHash": "7e3c091e943b323ea64e0c5808e7f50b274582cdf070a3b9f10066dd68a7202b",
+    "commitHash": "05e58105978bade06b8e6a0dffe15ee3c08ce3deb0b76babcc15f13bbc95d11d",
+    "httpBodyHash": "3a5e3c401a49a05ad781d533d789e3b54fb7d2c6dfbfab921ca466249736a62c",
+    "deliveredHash": null,
+    "deliveredBodyMatchesCommit": false
+  },
+  "transactions": {
+    "lock": {
+      "hash": "1750b3d1c0b71a21c22c77e0e4ac76ed7c891156f15472243ec183827966532b",
+      "url": "https://stellar.expert/explorer/testnet/tx/1750b3d1c0b71a21c22c77e0e4ac76ed7c891156f15472243ec183827966532b"
+    },
+    "beginRelease": null,
+    "release": null,
+    "refund": {
+      "hash": "486efb6640b2b13fdb1271eed12a6986d9637dcc5f369da2dfb430170ada0297",
+      "url": "https://stellar.expert/explorer/testnet/tx/486efb6640b2b13fdb1271eed12a6986d9637dcc5f369da2dfb430170ada0297"
+    },
+    "policyCheck": null
+  },
+  "releasePath": "sla-refund",
+  "order": {
+    "status": "Refunded",
+    "payout": "None",
+    "slaDeadline": "1798130769",
+    "createdAt": "1798130709"
+  },
+  "contracts": {
+    "agentAccount": {
+      "id": "CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O",
+      "url": "https://stellar.expert/explorer/testnet/contract/CAY4VKA6OBQBGLFVS3VDZJOHKE6MUDNZ6AHJ37UVBRYM7GPXXBLMQN6O"
+    },
+    "deliveryEscrow": {
+      "id": "CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ",
+      "url": "https://stellar.expert/explorer/testnet/contract/CDUOLSJIEO2AM4J3ULKOAV6S5HHTCFF7TWU2LV5HNFFCFOYQYHNXVLWQ"
+    }
+  },
+  "timestamps": {
+    "createdAt": "2026-12-24T16:46:21.162Z"
+  },
+  "signature": {
+    "algorithm": "ed25519",
+    "signer": "GDARCZ7RKHXVPRDV5O5BNPUJ2RKOU7VZWG3OY6TW6QO76WZGWYHHJFRG",
+    "value": "c415c81f642d42fe4c182ee331669a46b86fad2472d8738276a42c809cfd23e85e02cc22ed25664ee9fa58132bf8f3b0e8a2853fd1e21240327953e7d317d00c"
+  }
+}

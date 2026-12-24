@@ -241,7 +241,7 @@ The owner is stored as a `BytesN<32>` Ed25519 public key, so the owner signs as 
 ## 5. Judge verification: one command
 
 ```bash
-git clone https://github.com/ricoxyz/quittance-stellar && cd quittance-stellar
+git clone https://github.com/oxkirisaki/quittance-stellar && cd quittance-stellar
 ./scripts/demo.sh
 ```
 `demo.sh` must:
