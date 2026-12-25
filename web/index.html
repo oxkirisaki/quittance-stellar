@@ -98,8 +98,8 @@ code{font-family:var(--mono);font-size:.86em}
 .kv{width:100%;border-collapse:collapse;margin-top:6px}
 .kv td{padding:8px 0;border-bottom:1px dashed var(--rule-strong);vertical-align:top;font-size:.84rem}
 .kv td.k{color:var(--ink-2);width:40%;padding-right:14px}
-.kv td.v{font-family:var(--mono);font-size:.77rem;text-align:right;word-break:break-all;font-variant-numeric:tabular-nums}
-.kv td.v .hash{font-size:.72rem;letter-spacing:-.01em}
+.kv td.v{font-family:var(--mono);font-size:.77rem;text-align:right;overflow-wrap:anywhere;word-break:normal;font-variant-numeric:tabular-nums}
+.kv td.v .hash{font-size:.72rem;letter-spacing:-.01em;word-break:break-all}
 .kv tr.section td{border-bottom:0;padding:18px 0 4px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ink);font-family:var(--sans)}
 .kv tr:last-child td{border-bottom:0}
 .pass-t{color:var(--pass)} .block-t{color:var(--block)} .refund-t{color:var(--refund)}
@@ -182,7 +182,10 @@ footer{margin-top:48px;border-top:1px solid var(--rule);padding:18px 0 28px;font
   .wrap{padding:0 16px}
   .receipt{padding:28px 20px 22px}
   .console{padding:20px 16px}
-  .checks td.d{white-space:normal;word-break:break-all}
+  .checks td.d{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+  .ledger tr:not(.grp){display:block;border-bottom:1px solid var(--rule);padding:8px 0}
+  .ledger tr:not(.grp) td{display:block;width:auto;padding:2px 0;border-bottom:0;text-align:left}
+  .ledger td.x{padding-left:0;color:var(--muted)}
 }
 @media print{body{background:#fff}.btn{display:none}}
 </style>
@@ -263,9 +266,9 @@ const enumName = (v) => Array.isArray(v) ? v[0] : (v && typeof v === "object" ? 
 const txUrl = (h) => EXPLORER + "/tx/" + h;
 const contractUrl = (id) => EXPLORER + "/contract/" + id;
 const accountUrl = (id) => EXPLORER + "/account/" + id;
-const txLink = (h, n = 8) => h ? '<a href="' + txUrl(h) + '" target="_blank" rel="noopener" title="' + esc(h) + '">' + esc(short(h, n)) + ' ↗</a>' : '<span class="muted">—</span>';
-const contractLink = (id, n = 6) => id ? '<a href="' + contractUrl(id) + '" target="_blank" rel="noopener" title="' + esc(id) + '">' + esc(short(id, n)) + ' ↗</a>' : '<span class="muted">—</span>';
-const accountLink = (id, n = 6) => id ? '<a href="' + (String(id).startsWith("C") ? contractUrl(id) : accountUrl(id)) + '" target="_blank" rel="noopener" title="' + esc(id) + '">' + esc(short(id, n)) + ' ↗</a>' : '<span class="muted">—</span>';
+const txLink = (h, n = 8) => h ? '<a style="white-space:nowrap" href="' + txUrl(h) + '" target="_blank" rel="noopener" title="' + esc(h) + '">' + esc(short(h, n)) + ' ↗</a>' : '<span class="muted">—</span>';
+const contractLink = (id, n = 6) => id ? '<a style="white-space:nowrap" href="' + contractUrl(id) + '" target="_blank" rel="noopener" title="' + esc(id) + '">' + esc(short(id, n)) + ' ↗</a>' : '<span class="muted">—</span>';
+const accountLink = (id, n = 6) => id ? '<a style="white-space:nowrap" href="' + (String(id).startsWith("C") ? contractUrl(id) : accountUrl(id)) + '" target="_blank" rel="noopener" title="' + esc(id) + '">' + esc(short(id, n)) + ' ↗</a>' : '<span class="muted">—</span>';
 const fullLink = (id) => '<a href="' + (String(id).startsWith("C") ? contractUrl(id) : accountUrl(id)) + '" target="_blank" rel="noopener">' + esc(id) + '</a><button class="copy" type="button" data-copy="' + esc(id) + '" onclick="copyId(this)">copy</button>';
 const utc = (iso) => iso ? new Date(iso).toISOString().replace("T", " ").slice(0, 19) + " UTC" : "—";
 
@@ -286,7 +289,16 @@ async function fetchText(path) {
   return r.text();
 }
 
-/* ── Stellar RPC helpers (read-only simulation) ──────────────────────── */
+/* ── Stellar RPC helpers (read-only simulation with timeout guard) ────── */
+const RPC_TIMEOUT_MS = 12000;
+let verifyRunId = 0;
+function withTimeout(promise, ms = RPC_TIMEOUT_MS, label = "Stellar Testnet RPC") {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(label + " timed out after " + (ms / 1000) + "s — retry")), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
 let rpcServer = null;
 function server() {
   if (!rpcServer) rpcServer = new StellarSdk.rpc.Server(RPC_URL);
@@ -298,7 +310,7 @@ async function simulateRead(contractId, method, args = []) {
   const tx = new StellarSdk.TransactionBuilder(src, { fee: "100", networkPassphrase: StellarSdk.Networks.TESTNET })
     .addOperation(new StellarSdk.Contract(contractId).call(method, ...args))
     .setTimeout(30).build();
-  const sim = await server().simulateTransaction(tx);
+  const sim = await withTimeout(server().simulateTransaction(tx), RPC_TIMEOUT_MS, method);
   if (StellarSdk.rpc.Api.isSimulationError(sim)) throw new Error(sim.error);
   return StellarSdk.scValToNative(sim.result.retval);
 }
@@ -397,6 +409,7 @@ function kv(k, v) { return '<tr><td class="k">' + k + '</td><td class="v">' + v 
 function kvSection(t) { return '<tr class="section"><td colspan="2">' + t + "</td></tr>"; }
 
 async function selectReceipt(file) {
+  verifyRunId++;
   selectedFile = file;
   document.querySelectorAll(".tab").forEach((b) => {
     const on = b.dataset.file === file;
@@ -491,6 +504,7 @@ window.selectReceipt = selectReceipt;
 async function verifySelected() {
   const r = receipts[selectedFile];
   if (!r) return;
+  const runId = ++verifyRunId;
   const btn = document.getElementById("btn-verify");
   const out = document.getElementById("verify-output");
   btn.disabled = true;
@@ -521,7 +535,7 @@ async function verifySelected() {
     const txLabels = { lock: "Escrow lock", beginRelease: "begin_release", release: "x402 release", refund: "Refund" };
     for (const [name, tx] of Object.entries(r.transactions ?? {})) {
       if (!tx || !tx.hash) continue;
-      const res = await server().getTransaction(tx.hash);
+      const res = await withTimeout(server().getTransaction(tx.hash), RPC_TIMEOUT_MS, "getTransaction");
       add(res.status === "SUCCESS", "Transaction <b>" + esc(txLabels[name] ?? name) + "</b> succeeded on Stellar Testnet", txLink(tx.hash, 8) + " · " + esc(res.status) + (res.ledger ? " · ledger " + res.ledger : ""));
     }
 
@@ -558,15 +572,18 @@ async function verifySelected() {
     add(false, "Verification error", esc(e?.message ?? String(e)));
   }
 
+  if (runId !== verifyRunId) return;
   render();
   const passed = checks.filter((c) => c.pass).length;
   const all = checks.length > 0 && passed === checks.length;
   out.innerHTML = '<div class="verdict ' + (all ? "pass" : "fail") + '" id="verdict" data-result="' + (all ? "VERIFIED" : "FAILED") + '">' +
     '<span class="main">' + (all ? "✓ VERIFIED" : "✗ FAILED") + " · " + passed + "/" + checks.length + " checks passed</span>" +
     '<span class="when">live · ' + new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC</span></div>" + out.innerHTML;
-  btn.disabled = false;
-  btn.classList.remove("busy");
-  btn.querySelector(".lbl").textContent = "Verify Live on Stellar Testnet";
+  if (btn && btn.isConnected) {
+    btn.disabled = false;
+    btn.classList.remove("busy");
+    btn.querySelector(".lbl").textContent = "Verify Live on Stellar Testnet";
+  }
 }
 window.verifySelected = verifySelected;
 

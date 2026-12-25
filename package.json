@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "quittance-mcp": "./mcp/quittance-mcp-server.mjs"
+  },
   "description": "Quittance: capped delegated agent spending key, x402 delivery escrow, and verifiable human-readable receipts on Stellar testnet.",
   "license": "MIT",
   "engines": {
@@ -13,6 +16,8 @@
     "seller": "node server/seller.mjs",
     "setup": "node scripts/setup-testnet.mjs",
     "verify": "node scripts/verify-receipt.mjs --all",
+    "mcp": "node mcp/quittance-mcp-server.mjs",
+    "test:sdk": "node --test tests/*.test.mjs",
     "test": "cargo test"
   },
   "dependencies": {

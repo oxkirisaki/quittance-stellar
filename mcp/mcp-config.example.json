@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "quittance": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/quittance-stellar/mcp/quittance-mcp-server.mjs"]
+    }
+  }
+}

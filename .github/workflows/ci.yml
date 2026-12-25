@@ -1,0 +1,31 @@
+name: Quittance CI (Soroban Rust + MCP Server)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  rust-contracts:
+    name: Soroban Rust Tests (21/21)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Run cargo test (agent-account + delivery-escrow)
+        run: cargo test
+
+  node-mcp-tests:
+    name: Receipt Verifier & MCP Stdio Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run MCP & receipt verification unit tests
+        run: npm run test:sdk

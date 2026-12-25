@@ -2,6 +2,9 @@
 
 **A capped, revocable spending key for AI agents, a delivery escrow for every x402 API payment, and a human-readable receipt anyone can verify on Stellar testnet.**
 
+[![Quittance CI (Soroban Rust + MCP Server)](https://github.com/oxkirisaki/quittance-stellar/actions/workflows/ci.yml/badge.svg)](https://github.com/oxkirisaki/quittance-stellar/actions/workflows/ci.yml)
+[![Live Receipt Viewer](https://img.shields.io/badge/Live%20Viewer-GitHub%20Pages-10B981)](https://oxkirisaki.github.io/quittance-stellar/)
+
 **Live receipt viewer:** https://oxkirisaki.github.io/quittance-stellar/ — inspect all three demo receipts and verify them live against Stellar Testnet RPC from your browser.
 
 ![Quittance Receipt Viewer](docs/screenshot-viewer.png)
@@ -104,7 +107,26 @@ Open the viewer at <http://127.0.0.1:4021/> while the seller is running.
 ## Test results
 
 - `cargo test`: **21/21 passed** — `agent-account` 10/10, `delivery-escrow` 11/11 (includes AgentAccount + SAC + escrow integration tests).
+- `npm run test:sdk`: **6/6 passed** — independent offline Ed25519 + hash verification of all 3 real Testnet receipts (`happy-4.json`, `over-cap-blocked.json`, `sla-fail-5.json`), tamper rejection, and a real spawned stdio **MCP Server** integration test.
 - `./scripts/demo.sh` live on Stellar Testnet: Scenario A `SLA: PASS` with `payout = X402Facilitated`, Scenario B `BLOCKED-BY-POLICY` (`AgentAccount #6 PerTxCapExceeded`), Scenario C `FAIL-REFUNDED`. `verify-receipt.mjs --all`: **ALL RECEIPTS VERIFIED**, exit code 0.
+
+## MCP Server (Claude Desktop / Cursor / Antigravity)
+
+Quittance ships a zero-extra-dependency **read-only stdio MCP Server** (`mcp/quittance-mcp-server.mjs`) so any AI agent or auditor can inspect and independently verify x402 delivery-escrow receipts without secret keys:
+
+```bash
+npm run mcp
+```
+
+Copy [`mcp/mcp-config.example.json`](./mcp/mcp-config.example.json) into your MCP host config. Exposed tools:
+- `quittance_list_receipts` — list recorded x402 demo receipts (`happy-4`, `over-cap-blocked`, `sla-fail-5`)
+- `quittance_get_receipt` — read full signed JSON receipt, hashes, explorer links, and human reason
+- `quittance_verify_receipt_offline` — independently verify delegated agent Ed25519 signature, SHA-256 commitments, and policy/SLA invariants
+- `quittance_get_deployment` — canonical Stellar Testnet contract IDs, USDC SAC, and WP0 proof transaction
+
+## Security Policy & Threat Model
+
+See [`SECURITY.md`](./SECURITY.md) for the complete trust boundary, all 20 error invariants (`AgentAccount #1–#8` + `DeliveryEscrow #1–#12`), and **honest internal audit findings** (`QT-F01`–`QT-F04`).
 
 ## Repository layout
 
@@ -118,6 +140,9 @@ cli/agent.mjs                agent CLI + receipt engine
 scripts/setup-testnet.mjs    fresh testnet deployment
 scripts/demo.sh              one-command demo
 scripts/verify-receipt.mjs   independent receipt verifier
+mcp/quittance-mcp-server.mjs zero-dep stdio MCP server (4 read-only verifier tools)
+tests/quittance-mcp.test.mjs 6 offline receipt-verifier & spawned stdio MCP tests
+SECURITY.md                  threat model, 20 error invariants & honest audit findings
 web/index.html               static receipt viewer
 deployments/testnet.json     canonical deployment (public data only)
 receipts/                    receipts from the recorded demo run
