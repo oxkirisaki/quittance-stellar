@@ -7,7 +7,13 @@
 
 **Live receipt viewer:** https://oxkirisaki.github.io/quittance-stellar/ — inspect all three demo receipts and verify them live against Stellar Testnet RPC from your browser.
 
-![Quittance Receipt Viewer](docs/screenshot-viewer.png)
+![Quittance Receipt Viewer — Scenario 01 Happy Path (VERIFIED 14/14)](docs/01-happy-path.png)
+
+*Three live-verified Stellar Testnet scenarios — Happy Path `x402_facilitated` (`14/14`), Policy Guardrail `#6 PerTxCapExceeded` (`8/8`), and Non-Delivery Refund (`11/11`).*
+
+![Quittance Scenario 02 — Policy Guardrail Blocked On-Chain (VERIFIED 8/8)](docs/02-policy-guardrail.png)
+
+![Quittance Scenario 03 — Non-Delivery Refund (VERIFIED 11/11)](docs/03-non-delivery-refund.png)
 
 Quittance is an entry for **Stellar Hacks: Full Orbit** (DoraHacks). It runs entirely on **Stellar Testnet** with real transactions. Nothing in the demo path is mocked.
 
