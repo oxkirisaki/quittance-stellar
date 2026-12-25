@@ -7,6 +7,8 @@
 
 **Live receipt viewer:** https://oxkirisaki.github.io/quittance-stellar/ — inspect all three demo receipts and verify them live against Stellar Testnet RPC from your browser.
 
+**Demo video (2m 11s):** https://youtu.be/93JifSdvPSY
+
 ![Quittance Receipt Viewer — Scenario 01 Happy Path (VERIFIED 14/14)](docs/01-happy-path.png)
 
 *Three live-verified Stellar Testnet scenarios — Happy Path `x402_facilitated` (`14/14`), Policy Guardrail `#6 PerTxCapExceeded` (`8/8`), and Non-Delivery Refund (`11/11`).*
